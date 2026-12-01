@@ -57,3 +57,12 @@ export async function loadOrgData(): Promise<LoadedOrgData> {
     warnings: workbookProblem ? [`Excel fallback: ${workbookProblem}`] : [],
   }
 }
+
+/** Load an Excel workbook chosen in the browser (does not upload to a server). */
+export function loadOrgFromWorkbook(buffer: ArrayBuffer): LoadedOrgData {
+  if (!isExcelBuffer(buffer)) {
+    throw new Error('That file is not a valid Excel workbook (.xlsx).')
+  }
+  const loaded = workbookToOrg(buffer)
+  return { ...loaded, source: 'Excel', warnings: loaded.warnings || [] }
+}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { applyTheme, readTheme, type Theme } from './lib/theme'
-import { loadOrgData } from './lib/load-org'
+import { loadOrgData, loadOrgFromWorkbook } from './lib/load-org'
 import {
   flattenSearchIndex,
   formatPeople,
@@ -27,6 +27,8 @@ type ViewMode = 'chart' | 'directory'
 export default function App() {
   const [root, setRoot] = useState<OrgNode | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [warnings, setWarnings] = useState<string[]>([])
+  const [sourceLabel, setSourceLabel] = useState<string>('')
   const [path, setPath] = useState<OrgPath>([])
   const [view, setView] = useState<ViewMode>('chart')
   const [theme, setTheme] = useState<Theme>(() => readTheme())
@@ -41,6 +43,8 @@ export default function App() {
       .then((data) => {
         if (!cancelled) {
           setRoot(data.root)
+          setWarnings(data.warnings || [])
+          setSourceLabel(data.source)
         }
       })
       .catch((reason: unknown) => {
@@ -50,6 +54,21 @@ export default function App() {
       })
     return () => {
       cancelled = true
+    }
+  }, [])
+
+  const onWorkbookPick = useCallback(async (file: File | null) => {
+    if (!file) return
+    try {
+      const buffer = await file.arrayBuffer()
+      const data = loadOrgFromWorkbook(buffer)
+      setRoot(data.root)
+      setWarnings(data.warnings || [])
+      setSourceLabel(`${data.source} (uploaded)`)
+      setError(null)
+      setPath([])
+    } catch (reason: unknown) {
+      setError(reason instanceof Error ? reason.message : 'Could not read that workbook.')
     }
   }, [])
 
@@ -147,6 +166,12 @@ export default function App() {
 
   return (
     <div className={`app ${view === 'chart' ? 'app--chart' : ''}`}>
+      {warnings.length || sourceLabel ? (
+        <p className="status-panel" style={{ margin: 0, padding: '0.4rem 1rem', fontSize: '0.85rem' }} role="status">
+          {sourceLabel ? <strong>Source: {sourceLabel}. </strong> : null}
+          {warnings.join(' · ')}
+        </p>
+      ) : null}
       <header className="app-bar">
         <div className="app-bar-start">
           <h1 className="app-title">
@@ -155,6 +180,15 @@ export default function App() {
           </h1>
         </div>
         <div className="app-bar-end">
+          <label className="view-switch" style={{ gap: '0.35rem', padding: '0.2rem 0.55rem' }}>
+            <span className="sr-only">Upload Excel</span>
+            <input
+              type="file"
+              accept=".xlsx,.xlsm"
+              onChange={(event) => void onWorkbookPick(event.target.files?.[0] || null)}
+              style={{ maxWidth: '11rem', fontSize: '0.75rem' }}
+            />
+          </label>
           <SearchBox index={searchIndex} onJump={navigate} />
           <div className="view-switch" role="tablist" aria-label="View">
             <button

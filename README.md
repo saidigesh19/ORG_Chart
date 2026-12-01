@@ -14,9 +14,12 @@ npm run dev
 
 ## Data
 
-Place the current employee workbook at `public/org-data.xlsx`. The app reads the
-`PMO Report` sheet (or the first sheet if that name is absent) every time it
-loads. Replace the file and refresh the page when employee data changes.
+Place the current employee workbook at `public/Org Chart Data V2.xlsx`. The app
+reads the `PMO Report` sheet (or the first sheet if that name is absent) every
+time it loads. Replace the file and refresh the page when employee data changes.
+
+**Standalone:** `npm install && npm run dev` → http://127.0.0.1:5175/  
+**Integrated:** started by `npm run start:demo` / portal card (no login required).
 
 The header row must contain:
 
