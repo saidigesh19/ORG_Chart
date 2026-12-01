@@ -1,0 +1,120 @@
+{
+  "username": "IMS-CEO-001",
+  "name": "Alex Morgan",
+  "email": "alex.morgan@example.com",
+  "designation": "Chief Executive Officer",
+  "status": "Active",
+  "section": null,
+  "count": null,
+  "division": "Corporate",
+  "children": [
+    {
+      "username": "IMS-IT-010",
+      "name": "Priya Nair",
+      "email": "priya.nair@example.com",
+      "designation": "Chief Technology Officer",
+      "status": "Active",
+      "section": "IT",
+      "count": 3,
+      "department": "Technology",
+      "children": [
+        {
+          "username": "IMS-IT-101",
+          "name": "Jordan Lee",
+          "email": "jordan.lee@example.com",
+          "designation": "Engineering Manager",
+          "status": "Active",
+          "section": "IT",
+          "count": null,
+          "department": "Platform Engineering",
+          "children": [
+            {
+              "username": "IMS-IT-201",
+              "name": "Sam Ortiz",
+              "email": "sam.ortiz@example.com",
+              "designation": "Senior Software Engineer",
+              "status": "Active",
+              "section": "IT",
+              "count": null,
+              "children": []
+            },
+            {
+              "username": "IMS-IT-202",
+              "name": "Riley Chen",
+              "email": "riley.chen@example.com",
+              "designation": "Software Engineer",
+              "status": "Active",
+              "section": "IT",
+              "count": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "username": "IMS-IT-102",
+          "name": "Morgan Blake",
+          "email": "morgan.blake@example.com",
+          "designation": "IT Operations Lead",
+          "status": "Active",
+          "section": "IT",
+          "count": null,
+          "department": "Infrastructure",
+          "children": []
+        }
+      ]
+    },
+    {
+      "username": "IMS-BPO-020",
+      "name": "Chris Alvarez",
+      "email": "chris.alvarez@example.com",
+      "designation": "VP, Business Operations",
+      "status": "Active",
+      "section": "BPO",
+      "count": 2,
+      "department": "Operations",
+      "children": [
+        {
+          "username": "IMS-BPO-110",
+          "name": "Taylor Brooks",
+          "email": "taylor.brooks@example.com",
+          "designation": "Service Delivery Manager",
+          "status": "Active",
+          "section": "BPO",
+          "count": null,
+          "department": "Client Services",
+          "children": [
+            {
+              "username": "IMS-BPO-210",
+              "name": "Jamie Patel",
+              "email": "jamie.patel@example.com",
+              "designation": "Team Lead",
+              "status": "Active",
+              "section": "BPO",
+              "count": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "People & Culture",
+      "designation": "Human Resources",
+      "section": null,
+      "count": 1,
+      "department": "HR",
+      "children": [
+        {
+          "username": "IMS-HR-301",
+          "name": "Elena Ruiz",
+          "email": "elena.ruiz@example.com",
+          "designation": "HR Business Partner",
+          "status": "Active",
+          "section": null,
+          "count": null,
+          "children": []
+        }
+      ]
+    }
+  ]
+}
